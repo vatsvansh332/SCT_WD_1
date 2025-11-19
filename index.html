@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online Bookstore — Different Editions</title>
+  <meta name="description" content="Bookstore focused on different curriculum & popular reads." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="topnav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner container">
+      <div class="nav-left">
+        <div class="logo">Online Bookstore</div>
+      </div>
+
+      <button id="menuToggle" class="menu-btn" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle menu">☰</button>
+
+      <div class="nav-right" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about" id="aboutLink">About</a></li>
+          <li><a href="#departments">Departments</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="cart-control" id="cartControl">
+          <button id="openCartBtn" class="cart-btn" title="Open cart" aria-haspopup="dialog">🛒 <span id="cartCount">0</span></button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <section id="home" class="hero" tabindex="-1">
+      <div class="container">
+        <div class="hero-inner">
+          <h1>Welcome to Online Bookstore</h1>
+          <p class="lead">Books, journals and campus favorites — find the exact books you need.</p>
+          <div class="hero-actions">
+            <button id="exploreBtn" class="btn primary">Explore Departments</button>
+            <button id="aboutBtn" class="btn ghost">About</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section">
+      <div class="container about-inner">
+        <h2>Books: the cheapest ticket to anywhere</h2>
+        <p class="muted">Knowledge opens doors. Below are department categories curated for students — pick a department to see recommended textbooks and references.</p>
+        <div class="dept-buttons" id="deptButtonsTop"></div>
+      </div>
+    </section>
+
+    <section id="departments" class="departments-section">
+      <div class="container">
+        <h2>Departments</h2>
+        <div class="dept-grid" id="deptGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="books" class="books-section" aria-live="polite" style="display:none;">
+      <div class="container books-inner">
+        <div class="books-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <h2 id="booksTitle"></h2>
+          <div class="books-actions">
+            <button id="backToDepts" class="btn ghost">Back to Departments</button>
+          </div>
+        </div>
+        <div class="book-grid" id="bookGrid"></div>
+      </div>
+    </section>
+
+    <footer id="contact" class="site-footer">
+      <div class="container">
+        <div>© 2025 Online Bookstore — amazing collection • Built by Vansh Vats</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3>Your Cart (<span id="drawerCount">0</span>)</h3>
+      <button id="closeCartBtn" class="close-drawer" aria-label="Close cart">✕</button>
+    </div>
+
+    <div id="cartItems" class="cart-items" tabindex="0"></div>
+
+    <div class="cart-footer">
+      <div class="cart-total">Subtotal: <span id="cartTotal">₹0</span></div>
+      <div class="cart-actions">
+        <button id="checkoutBtn" class="btn primary">Checkout</button>
+        <button id="clearCartBtn" class="btn ghost">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="drawerOverlay" class="drawer-overlay" tabindex="-1" aria-hidden="true"></div>
+
+  <div id="thankYouModal" class="modal" style="display:none;" role="alertdialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <h3>Thank you for your order!</h3>
+      <p>Your demo order has been placed. This is a simulated checkout.</p>
+      <button id="closeThankYou" class="btn primary">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
